@@ -1,0 +1,120 @@
+        .carousel-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 20px;
+            width: 100%;
+            background-image: linear-gradient(-135deg,
+                    white 10px,
+                    transparent 0),
+                linear-gradient(135deg, white 10px, transparent 0);
+            background-position: left top;
+            background-repeat: repeat-x;
+            background-size: 20px 20px;
+            z-index: 2;
+        }
+
+        .zubaty-ramecek.position-relative::after {
+            content: "";
+            position: absolute;
+            bottom: -20px;
+            /* zuby půjdou ven pod rámeček */
+            left: 0;
+            width: 100%;
+            height: 20px;
+            /* výška zubů */
+            background-image: linear-gradient(45deg,
+                    #f7f4ee 10px,
+                    transparent 0),
+                linear-gradient(-45deg, #f8f5ec 10px, transparent 0);
+            background-position: left top;
+            background-repeat: repeat-x;
+            background-size: 20px 20px;
+            transform: scaleY(-1);
+            /* ⬅️ převrácení vzhůru nohama */
+            z-index: 2;
+        }
+
+
+        /* Cílíme na ty malé tečky, které slouží jako indikátory */
+        #carouselExampleIndicators .carousel-indicators li {
+            /* Tohle by mělo schovat jakýkoliv text, který by se mohl objevit */
+            text-indent: -9999px;
+            /* Pokud by tam byl text v rámci li a ne jen ikonka */
+            overflow: hidden;
+        }
+
+        /* Tahle část je klíčová, pokud by se čísla objevovala přes 'content' v CSS */
+        #carouselExampleIndicators .carousel-indicators li::before,
+        #carouselExampleIndicators .carousel-indicators li::after {
+            content: none !important;
+        }
+
+/* =========================================
+   STARTOMAT - SVISLÝ NÁPIS (Vodoznak)
+   ========================================= */
+.startomat-brand {
+    position: fixed;
+    left: 10px;
+    bottom: 100px;
+    z-index: -1; /* Posunuto do pozadí, aby neblokovalo proklik myší */
+    pointer-events: none;
+}
+
+.startomat-brand span {
+    display: inline-block; /* Důležité pro to, aby fungoval transform */
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 6rem;
+    font-weight: 900;
+    letter-spacing: 0.4rem;
+    color: rgba(0, 0, 0, 0.05); /* Trochu jemnější, ať to neruší */
+    text-transform: uppercase;
+    user-select: none;
+}
+
+/* =========================================
+   GLOBÁLNÍ MOTTA - EFEKT PROLÍNÁNÍ
+   ========================================= */
+.motto-text {
+    animation: fadeInOut 5s infinite; 
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: scale(0.98); }
+    10% { opacity: 1; transform: scale(1); }
+    90% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(0.98); }
+}
+
+/* =========================================
+   MOTTO BOX (Vznášející se rámeček přes fotky)
+   ========================================= */
+.motto-box {
+    position: absolute;
+    bottom: 15px; /* Výška od spodního okraje fotky */
+    left: 5%;
+    right: 5%;
+    background: rgba(0, 0, 0, 0.65); /* Poloprůhledná černá zaručí čitelnost bílého textu */
+    backdrop-filter: blur(5px); /* Elegantní rozmazání fotky pod boxem */
+    color: #ffffff;
+    padding: 12px 20px;
+    border-radius: 8px; /* Jemně zaoblené rohy */
+    border: 1px solid rgba(255, 255, 255, 0.2); /* Tenká skleněná linka kolem */
+    text-align: center;
+    z-index: 10; /* Aby ležel NAD fotkami */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3); /* Lehký stín pod boxem */
+}
+
+.motto-box h4 {
+    margin: 0;
+    font-size: 1.0rem;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5); /* Lepší čitelnost textu */
+}
+
+
+.carousel-indicators {
+    margin-bottom: 0px !important; 
+}
